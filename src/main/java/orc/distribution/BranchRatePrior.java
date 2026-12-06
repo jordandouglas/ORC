@@ -164,6 +164,9 @@ public class BranchRatePrior extends TensorDistribution<RealVector<NonNegativeRe
         }
         
         
+        
+        //System.out.println("Sampling from BranchRatePrior " + rates.size() + " " + dimension);
+        
         return rates;
 		
 		

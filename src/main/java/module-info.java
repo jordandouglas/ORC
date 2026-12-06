@@ -1,6 +1,7 @@
 open module orc {
     requires beast.pkgmgmt;
     requires beast.base;
+    requires static beast.fx;
     requires org.apache.commons.statistics.distribution;
 
 
@@ -8,6 +9,7 @@ open module orc {
     exports orc.inference;
     exports orc.ner;
     exports orc.operators;
+    exports orc.beauti;
     exports orc.distribution;
 
     provides beast.base.core.BEASTInterface with

@@ -138,6 +138,21 @@
             <connect srcID='Tree.t:$(n)' targetID='OptimisedRelaxedClock.c:$(n)' inputName='tree' if='inlikelihood(OptimisedRelaxedClock.c:$(n))'/>
             <connect srcID='Tree.t:$(n)' targetID='rate.c:$(n)' inputName='tree' if='inlikelihood(OptimisedRelaxedClock.c:$(n))'/>
 
+            <!-- Re-point every other ORC object whose "tree" input takes a single value, so that trees linked
+                 AFTER ORC was chosen (Partitions tab -> Link Trees) move them onto the linked tree as well.
+                 Setting a single-valued input replaces the old tree. (Github issue #10) -->
+            <connect srcID='Tree.t:$(n)' targetID='ORCRatePriorDistribution.c:$(n)' inputName='tree' if='inlikelihood(OptimisedRelaxedClock.c:$(n))'/>
+            <connect srcID='Tree.t:$(n)' targetID='ORCRootOperator1.c:$(n)' inputName='tree' if='inlikelihood(OptimisedRelaxedClock.c:$(n))'/>
+            <connect srcID='Tree.t:$(n)' targetID='ORCRootOperator2.c:$(n)' inputName='tree' if='inlikelihood(OptimisedRelaxedClock.c:$(n))'/>
+            <connect srcID='Tree.t:$(n)' targetID='ORCInternalnodesOperator.c:$(n)' inputName='tree' if='inlikelihood(OptimisedRelaxedClock.c:$(n))'/>
+            <connect srcID='Tree.t:$(n)' targetID='ORCNER_dAE_dBE_dCE.c:$(n)' inputName='tree' if='inlikelihood(OptimisedRelaxedClock.c:$(n))'/>
+            <connect srcID='Tree.t:$(n)' targetID='ORCRatesStat.c:$(n)' inputName='tree' if='inlikelihood(OptimisedRelaxedClock.c:$(n))'/>
+
+            <!-- The two ORCAdaptableOperatorSampler_rates_* objects hold their trees in a LIST input, which a
+                 connect rule can only add to, never replace (the old tree would stay behind). A custom connector
+                 keeps their tree list equal to the tree their clock model uses. -->
+            <connect method='orc.beauti.ORCBeautiConnectors.syncSamplerTrees'/>
+
             <connect srcID='ORCucldMean.c:$(n)' targetID='tracelog' inputName='log'
                      if='inlikelihood(ORCucldMean.c:$(n)) and ORCucldMean.c:$(n)/estimate=true'/>
             <connect srcID='ORCsigma.c:$(n)' targetID='tracelog' inputName='log' if='inlikelihood(ORCsigma.c:$(n))'/>

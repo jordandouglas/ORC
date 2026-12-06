@@ -68,6 +68,13 @@
         </dependency>
 
 
+         <dependency>
+            <groupId>io.github.compevol</groupId>
+            <artifactId>beast-fx</artifactId>
+            <version>${beast.version}</version>
+        </dependency>
+
+
         <!-- Commons Statistics -->
         <dependency>
             <groupId>org.apache.commons</groupId>
